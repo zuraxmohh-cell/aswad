@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu ZEAY BLACK</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff; /* hitam */
+    color: #fff; /* putih */
+    margin: 0;
+}
+
+header {
+    background: linear-gradient(90deg, #c40000, #008000); /* merah → hijau */
+    padding: 20px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    color: #000000;
+    letter-spacing: 1px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #222;
+    transition: 0.2s;
+}
+
+.menu-item:hover {
+    background: rgba(0, 128, 0, 0.2); /* hijau transparan */
+    transform: scale(1.01);
+}
+
+.price {
+    color: #00ff88; /* hijau terang */
+    font-weight: bold;
+}
+
+.menu-item span:first-child {
+    color: #000000;
+}
+
+.menu-item:nth-child(odd) span:first-child {
+    color: #ff4d4d; /* merah */
+}
+
+h2 {
+    color: #00ff88; /* hijau */
+    border-left: 5px solid #c40000;
+    padding-left: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #c40000; /* merah */
+    color: #000000;
+    margin-top: 20px;
+    font-weight: bold;
+}
+</style>
+
+</head>
+<body>
+
+<header>ZEAY BLACK - MENU NASI GORENG</header>
+
+<div class="container" id="menuList"></div>
+
+<footer>Mulai 9 Ribuan | Gratis Es Teh</footer>
+
+
+<script>
+const menu = [
+["Nasi Goreng Hemat",9000],
+["Nasi Goreng Jahanam",18000],
+["Nasi Goreng Spesial Jahanam",20000],
+["Nasi Goreng Kecap",13000],
+["Nasi Goreng Saos",13000],
+["Nasi Goreng Saos Tiram",14000],
+["Nasi Goreng Biasa",13000],
+["Nasi Goreng Spesial",17000],
+["Nasi Goreng Bakso",15000],
+["Nasi Goreng Sosis",14000],
+["Nasi Goreng Orak Arik",15000],
+["Nasi Goreng Udang",17000],
+["Nasi Goreng Udang Spesial",22000],
+["Nasi Goreng Seafood",17000],
+["Nasi Goreng Seafood Spesial",22000],
+["Nasi Goreng Hati",17000],
+["Nasi Goreng Hati Spesial",22000],
+["Nasi Goreng Ayam Kecap",17000],
+["Nasi Goreng Ayam Saos",17000],
+["Nasi Goreng Ayam Spesial",22000],
+["Nasi Goreng Ayam Spesial Komplit",24000],
+["Nasi Goreng Daging",20000],
+["Nasi Goreng Daging Spesial",25000],
+["Nasi Goreng Daging Spesial Komplit",27000],
+["Nasi Goreng Babat",18000],
+["Nasi Goreng Babat Spesial",23000],
+["Nasi Goreng Babat Spesial Komplit",25000],
+["Nasi Goreng Spesial Bakso",18000],
+["Nasi Goreng Spesial Sosis",18000],
+["Nasi Goreng Nugget",17000],
+["Nasi Goreng Komplit",20000],
+["Nasi Goreng Komplit Spesial (GILA)",28000],
+["Nasi Goreng Pete",17000],
+["Nasi Goreng Peri (Pete Teri)",22000],
+["Nasi Goreng Mozarella",18000],
+
+["Nagomi Biasa",17000],
+["Nagomi Mewek",19000],
+["Nagomi Spesial",22000],
+
+["Nasi Goreng Sagela",15000],
+["Nasi Goreng Sagela Ngamuk",17000],
+["Nasi Goreng Sagela Spesial",20000],
+
+["Nasi Goreng Rebon",16000],
+["Nasi Goreng Rebon Gila",18000],
+["Nasi Goreng Rebon Spesial",21000],
+
+["Nasi Goreng Cakalang",14000],
+["Nasi Goreng Cakalang Murka",16000],
+["Nasi Goreng Cakalang Spesial",19000],
+
+["Nasi Goreng Teri Ikan Putih",14000],
+["Nasi Goreng Teri Ganas",16000],
+["Nasi Goreng Teri Spesial",19000],
+
+["Nasi Goreng Abon Ayam",19000],
+["Nasi Goreng Abon Galau",21000],
+["Nasi Goreng Abon Spesial",24000],
+
+["Nasi Goreng Terasi",12000],
+["Nasi Goreng Terasi Maut",15000],
+["Nasi Goreng Terasi Spesial",18000],
+
+["Nasi Goreng Kampung",12000],
+["Nasi Goreng Kampung Spesial",17000],
+
+["Nagomi Kampung",17000],
+["Nagomi Spesial Kampung",22000],
+
+["Nasi Goreng Jahanam Kampung",17000],
+["Nasi Goreng Jahanam Spesial Kampung",19000],
+
+["Nasi Goreng Bakso Kampung",15000],
+["Nasi Goreng Bakso Spesial Kampung",18000],
+
+["Nasi Goreng Sosis Kampung",14000],
+["Nasi Goreng Sosis Spesial Kampung",18000],
+
+["Nasi Goreng Orak Arik Kampung",15000],
+["Nasi Goreng Orak Arik Spesial Kampung",17000],
+
+["Nasi Goreng Sagela Kampung",14000],
+["Nasi Goreng Sagela Spesial Kampung",19000],
+
+["Nasi Goreng Rebon Kampung",16000],
+["Nasi Goreng Rebon Spesial Kampung",21000],
+
+["Nasi Goreng Cakalang Kampung",14000],
+["Nasi Goreng Cakalang Spesial Kampung",19000],
+
+["Nasi Goreng Teri Kampung",14000],
+["Nasi Goreng Teri Spesial Kampung",19000],
+
+["Nasi Goreng Abon Kampung",19000],
+["Nasi Goreng Abon Spesial Kampung",24000],
+
+["Nasi Goreng Terasi Kampung",13000],
+["Nasi Goreng Terasi Spesial Kampung",18000]
+];
+
+const container = document.getElementById("menuList");
+
+menu.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "menu-item";
+    div.innerHTML = `<span>${item[0]}</span><span class="price">Rp ${item[1].toLocaleString()}</span>`;
+    container.appendChild(div);
+});
+</script>
+
+</body>
+</html>
